@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>AFH Rentals | The only verified marketplace for AFH deals in Washington</title>
+    <meta name="description" content="The only verified marketplace for AFH deals in Washington." />
+    <link rel="icon" type="image/png" href="source-assets/logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="AFH Rentals home">
+        <img src="source-assets/logo.png" alt="" />
+        <span>AFH Rentals</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#marketplace">Marketplace</a>
+        <a href="#onboarding">Onboarding</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="#auth">Sign in</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="hero-bg" aria-hidden="true">
+          <img class="active" src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="" />
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="" />
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="" />
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Washington AFH rentals</p>
+          <h1>The only verified marketplace for AFH deals in Washington.</h1>
+          <p class="hero-copy">
+            Browse current adult family home rental opportunities, connect with verified owners, and track listings in one Washington-focused marketplace.
+          </p>
+          <div class="hero-stats" aria-label="Marketplace highlights">
+            <div><strong>Verified</strong><span>owner-posted listings</span></div>
+            <div><strong>Focused</strong><span>Washington AFH rentals</span></div>
+            <div><strong>Free</strong><span>renter access</span></div>
+          </div>
+          <div class="hero-actions">
+            <a class="button primary" href="#marketplace">Browse Listings</a>
+            <a class="button secondary" href="#list-afh">List your AFH</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section split">
+        <div>
+          <p class="eyebrow dark">Built for real listings</p>
+          <h2>Current rental information for renters and owners.</h2>
+          <p>
+            AFH Rentals WA brings property details, availability, owner contact information, and listing updates into one clean marketplace so renters and owners can work from current, verified information.
+          </p>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <span class="icon">✓</span>
+            <h3>Verified owner-posted listings</h3>
+            <p>Listings are shaped around real rental needs instead of scattered social posts.</p>
+          </article>
+          <article>
+            <span class="icon">↗</span>
+            <h3>Save listings and track updates</h3>
+            <p>Keep a shortlist and return to listings that match your preferences.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="marketplace" class="marketplace">
+        <div class="section-heading">
+          <p class="eyebrow dark">Marketplace preview</p>
+          <h2>Search AFH rentals across Washington.</h2>
+          <p>Compare availability, rates, cities, and owner details in a marketplace built for adult family home rental decisions.</p>
+        </div>
+        <div class="listing-toolbar">
+          <label>
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="City, feature, or listing name" />
+          </label>
+          <label>
+            <span>Region</span>
+            <select id="regionSelect">
+              <option value="all">All Washington</option>
+              <option value="king">King County</option>
+              <option value="pierce">Pierce County</option>
+              <option value="snohomish">Snohomish County</option>
+              <option value="lewis">Lewis County</option>
+              <option value="thurston">Thurston County</option>
+            </select>
+          </label>
+          <label>
+            <span>Bedrooms</span>
+            <select id="bedSelect">
+              <option value="all">Any size</option>
+              <option value="4">4+ beds</option>
+              <option value="5">5+ beds</option>
+              <option value="6">6+ beds</option>
+            </select>
+          </label>
+          <label>
+            <span>Max Rent</span>
+            <select id="priceSelect">
+              <option value="all">Any price</option>
+              <option value="6000">Up to $6,000</option>
+              <option value="6500">Up to $6,500</option>
+              <option value="7000">Up to $7,000</option>
+              <option value="7500">Up to $7,500</option>
+            </select>
+          </label>
+          <fieldset class="filter-flags">
+            <legend>Listing Type</legend>
+            <label><input id="verifiedOnly" type="checkbox" /> Verified only</label>
+            <label><input id="featuredOnly" type="checkbox" /> Featured only</label>
+            <label><input id="tourOnly" type="checkbox" /> Tour available</label>
+          </fieldset>
+          <div class="filter-actions">
+            <button id="clearFilters" class="button outline" type="button">Clear</button>
+            <p id="resultCount" aria-live="polite"></p>
+          </div>
+        </div>
+        <div id="listingGrid" class="listing-grid"></div>
+        <div id="listingModal" class="listing-modal" aria-hidden="true">
+          <div class="listing-modal-backdrop" data-close-listing></div>
+          <article class="listing-detail" role="dialog" aria-modal="true" aria-labelledby="listingDetailTitle">
+            <button class="detail-close" type="button" data-close-listing aria-label="Close listing details">×</button>
+            <div id="listingDetailContent"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="pricing" class="section pricing-section">
+        <div class="section-heading">
+          <p class="eyebrow dark">Simple pricing</p>
+          <h2>Free for renters. Simple for owners.</h2>
+          <p>Explore listings at no cost, or start listing your adult family home in a focused Washington marketplace.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card featured">
+            <span class="price-icon">⌂</span>
+            <h3>Renters</h3>
+            <p class="price">$0</p>
+            <p>Find listings, review property information, and compare options in one place.</p>
+            <ul>
+              <li>Save listings you want to revisit</li>
+              <li>View verified owner contact details</li>
+              <li>Message owners directly, free</li>
+            </ul>
+            <a class="button primary" href="#marketplace">Explore listings</a>
+          </article>
+          <article class="price-card">
+            <span class="price-icon">◆</span>
+            <h3>Owners</h3>
+            <p class="price">Free to start</p>
+            <p>Create and manage listings without a monthly fee.</p>
+            <ul>
+              <li>Reach Washington AFH renters</li>
+              <li>Share media and detailed property info</li>
+              <li>Premium placement options coming soon</li>
+            </ul>
+            <a class="button outline" href="#list-afh">Start listing</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="onboarding" class="section onboarding-section">
+        <div class="section-heading">
+          <p class="eyebrow dark">Onboarding</p>
+          <h2>Set up your AFH Rentals account.</h2>
+          <p>Choose your role, add the right profile details, and finish with a clear next step for browsing or listing.</p>
+        </div>
+        <form id="onboardingForm" class="onboarding-card">
+          <div class="onboarding-progress">
+            <span class="active" data-step-dot="1">1</span>
+            <span data-step-dot="2">2</span>
+            <span data-step-dot="3">3</span>
+          </div>
+          <div class="onboarding-step active" data-onboarding-step="1">
+            <h3>Choose account type</h3>
+            <p>Pick the workflow that fits what you need to do first.</p>
+            <div class="choice-grid">
+              <label>
+                <input type="radio" name="onboardingRole" value="renter" checked />
+                <strong>Renter</strong>
+                <span>Save listings, compare AFH rentals, and contact owners.</span>
+              </label>
+              <label>
+                <input type="radio" name="onboardingRole" value="owner" />
+                <strong>Owner</strong>
+                <span>Prepare property details and publish AFH rental listings.</span>
+              </label>
+            </div>
+          </div>
+          <div class="onboarding-step" data-onboarding-step="2" hidden>
+            <h3>Profile details</h3>
+            <div class="form-grid">
+              <label>
+                <span>Full Name *</span>
+                <input name="onboardingName" type="text" placeholder="Your name" required />
+              </label>
+              <label>
+                <span>Email *</span>
+                <input name="onboardingEmail" type="email" placeholder="you@example.com" required />
+              </label>
+              <label>
+                <span>Phone *</span>
+                <input name="onboardingPhone" type="tel" placeholder="(206) 555-0100" required />
+              </label>
+              <label class="owner-onboarding">
+                <span>AFH / Business Name *</span>
+                <input name="businessName" type="text" placeholder="Your AFH business" />
+              </label>
+              <label class="owner-onboarding">
+                <span>Primary Listing City *</span>
+                <input name="businessCity" type="text" placeholder="Seattle" />
+              </label>
+              <label class="renter-onboarding">
+                <span>Preferred City *</span>
+                <input name="preferredCity" type="text" placeholder="Seattle" />
+              </label>
+              <label class="renter-onboarding">
+                <span>Target Max Rent *</span>
+                <input name="targetRent" type="number" min="1" step="50" placeholder="7000" />
+              </label>
+            </div>
+          </div>
+          <div class="onboarding-step" data-onboarding-step="3" hidden>
+            <h3>Preferences</h3>
+            <div class="choice-grid compact">
+              <label><input name="alerts" type="checkbox" checked /> <span>Send listing alerts</span></label>
+              <label><input name="savedSearch" type="checkbox" checked /> <span>Create saved search</span></label>
+              <label><input name="ownerGuide" type="checkbox" /> <span>Show owner listing checklist</span></label>
+            </div>
+            <p id="onboardingSummary" class="onboarding-summary"></p>
+          </div>
+          <div class="onboarding-actions">
+            <button id="onboardingBack" class="button outline" type="button">Back</button>
+            <button id="onboardingNext" class="button primary" type="button">Continue</button>
+            <button id="onboardingFinish" class="button primary" type="submit" hidden>Finish Setup</button>
+            <p id="onboardingMessage" aria-live="polite"></p>
+          </div>
+          <div id="onboardingResult" class="onboarding-result" hidden></div>
+        </form>
+      </section>
+
+      <section id="list-afh" class="section list-afh-section">
+        <div class="section-heading">
+          <p class="eyebrow dark">Owner listing intake</p>
+          <h2>List your AFH rental.</h2>
+          <p>Enter the required property, availability, rent, and owner contact details. Submitting adds the listing to the marketplace immediately in this local demo.</p>
+        </div>
+        <div class="import-card">
+          <div>
+            <p class="eyebrow dark">Quick import</p>
+            <h3>Paste a Zillow, Redfin, or listing link.</h3>
+            <p>Use a source link or paste copied listing facts. The importer fills the form so posting is simple and low-stress.</p>
+          </div>
+          <div class="import-controls">
+            <label>
+              <span>Listing Link</span>
+              <input id="listingSourceInput" type="url" placeholder="https://www.zillow.com/homedetails/..." />
+            </label>
+            <label class="full-span">
+              <span>Optional Copied Listing Text</span>
+              <textarea id="listingSourceText" rows="3" placeholder="Paste Redfin/Zillow/Homes listing facts here if the site blocks automatic reading."></textarea>
+            </label>
+            <div class="form-actions">
+              <button id="analyzeListingSource" class="button primary" type="button">Analyze & Autofill</button>
+              <button id="clearListingImport" class="button outline" type="button">Clear Import</button>
+              <p id="importMessage" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+        <form id="newListingForm" class="listing-form">
+          <input name="sourceUrl" type="hidden" />
+          <input name="detailsJson" type="hidden" />
+          <div class="form-grid">
+            <label>
+              <span>Listing Name *</span>
+              <input name="title" type="text" placeholder="Example: Evergreen Care Home" required />
+            </label>
+            <label>
+              <span>City *</span>
+              <input name="city" type="text" placeholder="Seattle" required />
+            </label>
+            <label>
+              <span>County / Region *</span>
+              <select name="region" required>
+                <option value="">Select region</option>
+                <option value="king">King County</option>
+                <option value="pierce">Pierce County</option>
+                <option value="snohomish">Snohomish County</option>
+                <option value="lewis">Lewis County</option>
+                <option value="thurston">Thurston County</option>
+              </select>
+            </label>
+            <label>
+              <span>Neighborhood or Address *</span>
+              <input name="address" type="text" placeholder="North Seattle, WA" required />
+            </label>
+            <label>
+              <span>Monthly Rent *</span>
+              <input name="rent" type="number" min="1" step="50" placeholder="6800" required />
+            </label>
+            <label>
+              <span>Beds *</span>
+              <input name="beds" type="number" min="1" max="12" step="1" placeholder="6" required />
+            </label>
+            <label>
+              <span>Baths *</span>
+              <input name="baths" type="number" min="1" max="10" step="0.5" placeholder="3" required />
+            </label>
+            <label>
+              <span>Square Feet *</span>
+              <input name="squareFeet" type="number" min="1" step="25" placeholder="2980" required />
+            </label>
+            <label>
+              <span>Availability *</span>
+              <select name="availability" required>
+                <option value="">Select availability</option>
+                <option>Available now</option>
+                <option>Available in 30 days</option>
+                <option>Available next month</option>
+                <option>Tour available</option>
+                <option>Source listing reviewed</option>
+              </select>
+            </label>
+            <label>
+              <span>Owner Email *</span>
+              <input name="contact" type="email" placeholder="owner@example.com" required />
+            </label>
+            <label>
+              <span>Owner Phone *</span>
+              <input name="phone" type="tel" placeholder="(206) 555-0100" required />
+            </label>
+            <label>
+              <span>Image URL</span>
+              <input name="image" type="url" placeholder="https://..." />
+            </label>
+            <label class="full-span">
+              <span>Listing Description *</span>
+              <textarea name="description" rows="4" placeholder="Describe the home, layout, accessibility, location, and renter fit." required></textarea>
+            </label>
+            <label class="full-span">
+              <span>Tags *</span>
+              <input name="tags" type="text" placeholder="Verified owner, Move-in ready, Private rooms" required />
+            </label>
+          </div>
+          <fieldset class="form-flags">
+            <legend>Optional visibility flags</legend>
+            <label><input name="verified" type="checkbox" /> Verified owner</label>
+            <label><input name="featured" type="checkbox" /> Featured listing</label>
+            <label><input name="tour" type="checkbox" /> Tour available</label>
+          </fieldset>
+          <div class="form-actions">
+            <button class="button primary" type="submit">Publish Listing</button>
+            <button id="resetListingForm" class="button outline" type="button">Reset</button>
+            <p id="listingFormMessage" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section id="contact" class="contact">
+        <div class="section-heading">
+          <p class="eyebrow dark">Contact</p>
+          <h2>Get support from AFH Rentals WA.</h2>
+          <p>Reach out for marketplace questions, owner onboarding, or account support.</p>
+        </div>
+        <div class="contact-grid">
+          <a href="mailto:support@afhrentalswa.com"><strong>Support Email</strong><span>support@afhrentalswa.com</span></a>
+          <a href="tel:+12065550100"><strong>Support Phone</strong><span>(206) 555-0100</span></a>
+          <div><strong>Office Hours</strong><span>Monday-Friday, 9:00 AM - 5:00 PM PT</span></div>
+          <div><strong>Mailing Address</strong><span>Seattle, Washington</span></div>
+        </div>
+      </section>
+
+      <section id="auth" class="cta-band">
+        <div>
+          <p class="eyebrow">Verified listings built for Washington AFH rentals</p>
+          <h2>Ready to find or list an AFH rental?</h2>
+          <p>Use this local clone to review the public flow. Real authentication and messaging would connect to the production backend.</p>
+        </div>
+        <a class="button primary" href="#marketplace">Browse Listings</a>
+      </section>
+    </main>
+
+    <footer>
+      <div class="brand">
+        <img src="source-assets/logo.png" alt="" />
+        <span>AFH Rentals</span>
+      </div>
+      <p>© 2026 AFH Rentals WA. Public-site clone for local review.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
